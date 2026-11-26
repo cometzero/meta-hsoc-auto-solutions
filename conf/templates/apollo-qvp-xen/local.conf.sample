@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+
+CONF_VERSION = "2"
+MACHINE ??= "apollo-qvp"
+DISTRO ??= "auto-ad-nexios"
+RD_ASPEN_VARIANT = "cfg2"
+PC_CPUS_COUNT_DEFAULT ??= "4"
+ARM_FVP_EULA_ACCEPT = "1"
+BUILD_UEFI_CAPSULE = "1"
+LICENSE_FLAGS_ACCEPTED:append = " ${@oe.utils.vartrue('ARM_FVP_EULA_ACCEPT', 'Arm-FVP-EULA', '', d)}"
+PFDI_SUPPORT = "1"
+PFDI_MONITOR_SUPPORT = "1"
+# Xen leaves SVE disabled in the Linux driver domain.
+CASSINI_GENERIC_ARM64_FILESYSTEM = "1"
+CASSINI_GENERIC_ARM64_DEFAULTTUNE = "aarch64"
+DISTRO_FEATURES:remove = "cassini-security cassini-ota cassini-parsec"
+
+TMPDIR = "${TOPDIR}/tmp_xen"
+DISTROOVERRIDES:append = ":apollo-xen"
+DISTRO_FEATURES:append = " cassini-dev modsign xen zephyr"
+EXTRA_IMAGE_FEATURES:remove = "baremetal demos virtualization domu"
+PREFERRED_VERSION_xen = "4.21.0+stable%"
+PREFERRED_VERSION_xen-tools = "4.21+stable%"
+QEMU_TARGETS:pn-qemu = "aarch64"
+QEMU_SYSTEM:pn-xen-tools = "qemu-system-aarch64"
+APOLLO_DM_VERITY = "0"
+LINUX_DTS = "0"
