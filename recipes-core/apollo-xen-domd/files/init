@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+mount -t proc proc /proc || exit 1
+mount -t sysfs sysfs /sys || exit 1
+mount -t devtmpfs devtmpfs /dev || exit 1
+mkdir -p /run /proc/xen
+mount -t tmpfs -o mode=0755 tmpfs /run || exit 1
+exec </dev/console >/dev/console 2>&1
+# Also honor the poweroff and reboot signals used by BusyBox init clients.
+trap '/sbin/poweroff' USR2
+trap '/sbin/reboot' TERM
+echo "APOLLO_DOMD boot kernel=$(uname -r)"
+
+if ! mount -t xenfs xenfs /proc/xen; then
+    echo "APOLLO_DOMD error xenfs"
+fi
+if ! test -c /dev/xen/gntdev; then
+    modprobe xen-gntdev || echo "APOLLO_DOMD error modprobe=xen-gntdev"
+fi
+
+cpus=$(grep -c '^processor' /proc/cpuinfo)
+online=$(cat /sys/devices/system/cpu/online)
+missing=
+for driver in privcmd evtchn gntdev; do
+    test -c "/dev/xen/$driver" || missing="$missing $driver"
+done
+if test "$(cat /sys/hypervisor/type 2>/dev/null)" = xen &&
+   test "$cpus" = 2 && test "$online" = 0-1 && test -z "$missing" &&
+   qemu-system-aarch64 -machine help | grep -q '^xenpvh[[:space:]]'; then
+    echo "APOLLO_DOMD ready cpus=$cpus online=$online xen=1 evtchn=1 privcmd=1 gntdev=1 qemu=xenpvh"
+    /usr/sbin/apollo-xen-uart3 &
+    /usr/sbin/apollo-xen-backend &
+else
+    echo "APOLLO_DOMD error cpus=$cpus online=$online missing=$missing"
+fi
+
+while :; do
+    read -r uptime rest </proc/uptime
+    echo "APOLLO_DOMD heartbeat uptime_s=$uptime"
+    sleep 5
+done
