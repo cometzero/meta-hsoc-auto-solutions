@@ -23,6 +23,10 @@ FILESEXTRAPATHS:prepend := "${VIRTUALIZATION_XEN_FILESDIR}:"
 require recipes-extended/xen/xen.inc
 require recipes-extended/xen/xen-tools.inc
 
+APOLLO_XEN_SOURCE_REQUIRE ?= ""
+APOLLO_XEN_SOURCE_REQUIRE:apollo-qvp:apollo-xen = "xen-apollo-externalsrc.inc"
+require ${APOLLO_XEN_SOURCE_REQUIRE}
+
 RDEPENDS:${PN} += "${PN}-libxenmanage"
 
 PACKAGES += " \
