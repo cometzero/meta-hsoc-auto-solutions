@@ -26,4 +26,5 @@ APOLLO_XEN_SOURCE_REQUIRE ?= ""
 APOLLO_XEN_SOURCE_REQUIRE:apollo-qvp:apollo-xen = "xen-apollo-externalsrc.inc"
 require ${APOLLO_XEN_SOURCE_REQUIRE}
 
-SRC_URI:append:apollo-qvp:apollo-xen = " file://apollo-qvp-xen.cfg"
+SRC_URI:append:apollo-qvp:apollo-xen = " file://apollo-qvp-xen.cfg \
+    file://0001-arm-dom0less-delegate-boot-PIO-resources.patch"
