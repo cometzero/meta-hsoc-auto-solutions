@@ -5,7 +5,8 @@ SRCREV ?= "06af9ef22996cecc2024a2e6523cec77a655581e"
 XEN_REL ?= "4.21"
 XEN_BRANCH ?= "stable-4.21"
 
-SRC_URI = " \
+SRC_URI = "${XEN_RELEASE_SRC_URI}"
+XEN_RELEASE_SRC_URI = " \
     git://xenbits.xen.org/xen.git;branch=${XEN_BRANCH} \
     file://0001-python-pygrub-pass-DISTUTILS-xen-4.19.patch \
     file://0001-libxl_nocpuid-fix-build-error.patch \
@@ -24,7 +25,7 @@ require recipes-extended/xen/xen.inc
 require recipes-extended/xen/xen-tools.inc
 
 APOLLO_XEN_SOURCE_REQUIRE ?= ""
-APOLLO_XEN_SOURCE_REQUIRE:apollo-qvp:apollo-xen = "xen-apollo-externalsrc.inc"
+APOLLO_XEN_SOURCE_REQUIRE:apollo-qvp:apollo-xen = "xen-apollo-tools.inc"
 require ${APOLLO_XEN_SOURCE_REQUIRE}
 
 RDEPENDS:${PN} += "${PN}-libxenmanage"
