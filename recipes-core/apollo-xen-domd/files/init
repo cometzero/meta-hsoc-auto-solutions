@@ -36,6 +36,21 @@ else
     echo "APOLLO_DOMD error cpus=$cpus online=$online missing=$missing"
 fi
 
+# This QVP development image grants root shell access to its local Xen console.
+# The host edits and echoes each input line. Newlines flush both Xen consoles.
+(
+    read -r active </sys/class/tty/console/active || exit 1
+    tty="/dev/${active##* }"
+    export PS1='domd:\w #
+' PS2='>
+'
+    while :; do
+        stty icanon isig icrnl -echo <"$tty" || exit 1
+        setsid -c /bin/busybox ash -i <"$tty" >"$tty" 2>&1
+        sleep 1
+    done
+) &
+
 while :; do
     read -r uptime rest </proc/uptime
     echo "APOLLO_DOMD heartbeat uptime_s=$uptime"

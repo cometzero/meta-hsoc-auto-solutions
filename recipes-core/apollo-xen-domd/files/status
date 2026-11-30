@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+cpus=$(grep -c '^processor' /proc/cpuinfo)
+read -r online </sys/devices/system/cpu/online || exit 1
+echo "APOLLO_DOMD command=status cpus=$cpus online=$online"
