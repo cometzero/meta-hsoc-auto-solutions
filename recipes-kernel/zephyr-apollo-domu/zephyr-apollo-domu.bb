@@ -43,3 +43,4 @@ do_deploy() {
     install -m 0644 ${B}/timer/zephyr/zephyr.bin ${DEPLOYDIR}/${PN}-timer.bin
 }
 addtask deploy after do_compile before do_build
+do_deploy[depends] += "${@'apollo-xen-dt:do_deploy' if d.getVar('APOLLO_XEN_DT_ROLE') == 'domu' else ''}"
