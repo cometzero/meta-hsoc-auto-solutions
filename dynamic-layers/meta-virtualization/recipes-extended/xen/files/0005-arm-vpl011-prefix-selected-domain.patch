@@ -1,0 +1,35 @@
+Subject: [PATCH] xen/arm: optionally prefix all Xen-backed vPL011 output
+
+Keep guest output identifiable on a shared serial console while changing
+the input target. Reuse the buffered path that emits the domain ID.
+
+Upstream-Status: Pending
+---
+diff --git a/docs/misc/xen-command-line.pandoc b/docs/misc/xen-command-line.pandoc
+index 34004ce282be..71ea04132c96 100644
+--- a/docs/misc/xen-command-line.pandoc
++++ b/docs/misc/xen-command-line.pandoc
+@@ -2913,0 +2914,10 @@ flushes on VM entry and exit, increasing performance.
++### vpl011-prefix (arm)
++> `= <boolean>`
++
++> Default: `false`
++
++Always prefix Xen-backed virtual PL011 output with the domain ID, including
++output from the domain selected for serial input. This keeps domains
++distinguishable on a shared serial console. Output is buffered until newline
++or until the virtual UART output buffer fills.
++
+diff --git a/xen/arch/arm/vpl011.c b/xen/arch/arm/vpl011.c
+index 480fc664fc62..fc428cac78d8 100644
+--- a/xen/arch/arm/vpl011.c
++++ b/xen/arch/arm/vpl011.c
+@@ -18,0 +19 @@
++#include <xen/param.h>
+@@ -28,0 +30,3 @@
++static bool __ro_after_init opt_vpl011_prefix;
++boolean_param("vpl011-prefix", opt_vpl011_prefix);
++
+@@ -81 +85 @@ static void vpl011_write_data_xen(struct domain *d, uint8_t data)
+-    struct domain *input = console_get_domain();
++    struct domain *input = opt_vpl011_prefix ? NULL : console_get_domain();
