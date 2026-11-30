@@ -21,7 +21,10 @@ EXTRA_IMAGE_FEATURES:auto-ad-nexios = ""
 IMAGE_LINGUAS = ""
 IMAGE_NAME_SUFFIX = ""
 IMAGE_FSTYPES = "cpio.gz"
+# Platform firmware and capsules are deployed by the host image.
+EXTRA_IMAGEDEPENDS = ""
 NO_RECOMMENDATIONS = "1"
+do_image_complete[depends] += "${@'virtual/kernel:do_deploy apollo-xen-dt:do_deploy' if d.getVar('APOLLO_XEN_DT_ROLE') == 'domd' else ''}"
 
 # Xen has already booted the guest. Its headless IOREQ device model does not
 # load the firmware, option ROMs, or keymaps bundled in qemu-common.
