@@ -28,10 +28,10 @@ PACKAGE_INSTALL = " \
     util-linux-lsblk \
     iproute2-ip \
     perf \
-    arm-si-rproc-mod \
+    kernel-module-arm-si-rproc \
     kernel-module-virtio-rpmsg-bus \
-    rpmsg-net-mod \
-    pfdi-misc-mod \
+    kernel-module-rpmsg-net \
+    kernel-module-pfdi-misc \
     pfdi-bsp-app \
 "
 PACKAGE_INSTALL:append:apollo-fvp = " libgpiod-tools"
