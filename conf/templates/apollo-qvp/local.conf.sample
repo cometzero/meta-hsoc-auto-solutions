@@ -16,7 +16,6 @@ PFDI_MONITOR_SUPPORT = "1"
 
 # baremetal
 TMPDIR = "${TOPDIR}/tmp_baremetal"
-EXTRA_IMAGE_FEATURES:append = " baremetal"
 
 # base
 EXTRA_IMAGE_FEATURES:append = " allow-empty-password allow-root-login \
@@ -29,21 +28,8 @@ IMAGE_CLASSES += "testimage"
 # build-capsule
 BUILD_UEFI_CAPSULE = "1"
 
-# cassini
-CASSINI_GENERIC_ARM64_FILESYSTEM = "0"
-DISTRO_FEATURES:remove = "cassini-security cassini-ota cassini-parsec"
-DISTRO_FEATURES:append = " cassini-dev zephyr"
-KERNEL_CLASSES:remove = "containers_kernelcfg_check"
-
-# cassini-base
 CONF_VERSION = "2"
 PACKAGECONFIG:remove:pn-qemu-system-native = "gtk+ sdl"
-
-# cassini-modsign
-DISTRO_FEATURES:append = " modsign"
-
-# demos
-EXTRA_IMAGE_FEATURES:append = " demos"
 
 # diskmon
 BB_DISKMON_DIRS = "\

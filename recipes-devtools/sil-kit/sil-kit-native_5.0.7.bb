@@ -10,7 +10,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=95654a2cab6505c130d8de2d06a4d1b8 \
 SRC_URI = "gitsm://github.com/vectorgrp/sil-kit.git;protocol=https;nobranch=1 \
            file://0001-honor-package-symbols-option.patch"
 SRCREV = "fcb625632ad82edd85e322e1ec0de6f021bff497"
-S = "${UNPACKDIR}/git"
 
 inherit cmake native
 

@@ -11,14 +11,11 @@ LICENSE_FLAGS_ACCEPTED:append = " ${@oe.utils.vartrue('ARM_FVP_EULA_ACCEPT', 'Ar
 PFDI_SUPPORT = "1"
 PFDI_MONITOR_SUPPORT = "1"
 # Xen leaves SVE disabled in the Linux driver domain.
-CASSINI_GENERIC_ARM64_FILESYSTEM = "1"
-CASSINI_GENERIC_ARM64_DEFAULTTUNE = "aarch64"
-DISTRO_FEATURES:remove = "cassini-security cassini-ota cassini-parsec"
+DEFAULTTUNE = "aarch64"
 
 TMPDIR = "${TOPDIR}/tmp_xen"
 DISTROOVERRIDES:append = ":apollo-xen"
-DISTRO_FEATURES:append = " cassini-dev modsign xen zephyr"
-EXTRA_IMAGE_FEATURES:remove = "baremetal demos virtualization domu"
+DISTRO_FEATURES:append = " xen"
 PREFERRED_VERSION_xen = "4.21.0+stable%"
 PREFERRED_VERSION_xen-tools = "4.21+stable%"
 QEMU_TARGETS:pn-qemu = "aarch64"
