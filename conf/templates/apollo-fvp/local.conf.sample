@@ -14,9 +14,6 @@ ARM_FVP_EULA_ACCEPT = "1"
 PFDI_SUPPORT = "1"
 PFDI_MONITOR_SUPPORT = "1"
 
-# baremetal
-TMPDIR = "${TOPDIR}/tmp_baremetal"
-
 # base
 EXTRA_IMAGE_FEATURES:append = " allow-empty-password allow-root-login \
   empty-root-password post-install-logging ssh-server-openssh"
