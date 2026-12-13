@@ -13,11 +13,11 @@ EXTERNALSRC_SYMLINKS = ""
 COMPATIBLE_MACHINE = "apollo-qvp"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 INHIBIT_DEFAULT_DEPS = "1"
-DEPENDS = "tricore-toolchain-native cmake-native ninja-native dtc-native gperf-native patch-native python3-pyelftools-native python3-pyyaml-native python3-pykwalify-native python3-packaging-native"
+DEPENDS = "tricore-toolchain-native cmake-native ninja-native dtc-native gperf-native patch-native python3-pyelftools-native python3-pyyaml-native python3-jsonschema-native python3-pykwalify-native python3-packaging-native"
 
 VMCU_ZEPHYR_BASE = "${WORKDIR}/zephyr"
 VMCU_TOOLCHAIN = "${STAGING_LIBEXECDIR_NATIVE}/tricore-toolchain"
-VMCU_ZEPHYR_PATCH = "${S}/compat/zephyr-4.1.patch"
+VMCU_ZEPHYR_PATCH = "${S}/compat/zephyr-4.4.patch"
 
 # Shared Zephyr remains untouched: only the disposable copy gets TriCore glue.
 python do_prepare_vmcu() {
@@ -30,7 +30,7 @@ python do_prepare_vmcu() {
         shutil.rmtree(destination)
     shutil.copytree(d.getVar("HSOC_APOLLO_ZEPHYR_SRC"), destination,
                     ignore=shutil.ignore_patterns(".git"))
-    subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+    subprocess.run(["patch", "--batch", "--forward", "--fuzz=0", "-p1", "-i",
                     d.getVar("VMCU_ZEPHYR_PATCH")], cwd=destination, check=True)
 }
 addtask prepare_vmcu after do_prepare_recipe_sysroot before do_configure
