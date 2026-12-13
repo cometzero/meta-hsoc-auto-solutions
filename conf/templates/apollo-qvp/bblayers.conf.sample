@@ -7,8 +7,8 @@ BBLAYERS ?= " \
     ##OEROOT##/../../arm-zena-css/yocto/meta-zena-css-safety-island \
     ##OEROOT##/../../hsoc-stack/yocto/meta-hsoc-auto-solutions \
     ##OEROOT##/../../hsoc-stack/yocto/meta-hsoc-bsp \
-    ##OEROOT##/../../.work/wrynose-layers/meta-arm/meta-arm \
-    ##OEROOT##/../../.work/wrynose-layers/meta-arm/meta-arm-toolchain \
+    ##OEROOT##/../meta-arm/meta-arm \
+    ##OEROOT##/../meta-arm/meta-arm-toolchain \
     ##OEROOT##/../meta-bluechi/meta-bluechi \
     ##OEROOT##/../meta-openembedded/meta-filesystems \
     ##OEROOT##/../meta-openembedded/meta-networking \
@@ -16,10 +16,10 @@ BBLAYERS ?= " \
     ##OEROOT##/../meta-openembedded/meta-perl \
     ##OEROOT##/../meta-openembedded/meta-python \
     ##OEROOT##/../meta-ptx \
-    ##OEROOT##/../../.work/wrynose-layers/meta-secure-core/meta-efi-secure-boot \
-    ##OEROOT##/../../.work/wrynose-layers/meta-secure-core/meta-integrity \
-    ##OEROOT##/../../.work/wrynose-layers/meta-secure-core/meta-secure-core-common \
-    ##OEROOT##/../../.work/wrynose-layers/meta-secure-core/meta-signing-key \
+    ##OEROOT##/../meta-secure-core/meta-efi-secure-boot \
+    ##OEROOT##/../meta-secure-core/meta-integrity \
+    ##OEROOT##/../meta-secure-core/meta-secure-core-common \
+    ##OEROOT##/../meta-secure-core/meta-signing-key \
     ##OEROOT##/../meta-security \
     ##OEROOT##/../meta-virtualization \
     ##OEROOT##/../meta-zephyr/meta-zephyr-core \
