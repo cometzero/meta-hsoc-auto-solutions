@@ -20,7 +20,6 @@ BBLAYERS ?= " \
     ##OEROOT##/../meta-secure-core/meta-integrity \
     ##OEROOT##/../meta-secure-core/meta-secure-core-common \
     ##OEROOT##/../meta-secure-core/meta-signing-key \
-    ##OEROOT##/../meta-security \
     ##OEROOT##/../meta-virtualization \
     ##OEROOT##/../meta-zephyr/meta-zephyr-core \
     ##OEROOT##/meta \
