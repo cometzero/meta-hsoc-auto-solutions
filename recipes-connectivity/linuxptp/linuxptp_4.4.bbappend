@@ -2,10 +2,11 @@
 
 PACKAGE_ARCH:apollo-qvp = "${MACHINE_ARCH}"
 
-# The simulated RPMsg bridge cannot sustain eight Sync/Follow_Up pairs
-# per second alongside Pdelay. Wait for software timestamps under load.
+# Match the CL1 QVP overlay. Leave RPMsg bandwidth for CAM and allow
+# the software TX timestamp to arrive under load.
 do_install:append:apollo-qvp() {
-    sed -i -e 's/^logSyncInterval[[:space:]].*/logSyncInterval          0/' \
-           -e '/^time_stamping[[:space:]]/a tx_timestamp_timeout     100' \
+    sed -i -e 's/^logSyncInterval[[:space:]].*/logSyncInterval          1/' \
+           -e '/^logSyncInterval[[:space:]]/a logAnnounceInterval      1' \
+           -e '/^time_stamping[[:space:]]/a tx_timestamp_timeout     3000' \
            ${D}${sysconfdir}/linuxptp/ptp4l.conf
 }
