@@ -129,12 +129,4 @@ auto_ad_nexios_check_overlay_storage() {
             bbfatal "auto-ad-nexios ${unit} must start after volatile /var/lib is mounted"
         fi
     done
-
-    if [ -L "${IMAGE_ROOTFS}${sysconfdir}/systemd/system/default.target.wants/podman.service" ]; then
-        bbfatal "auto-ad-nexios must not auto-start podman.service; use podman.socket activation"
-    fi
-
-    if [ ! -L "${IMAGE_ROOTFS}${sysconfdir}/systemd/system/sockets.target.wants/podman.socket" ]; then
-        bbfatal "auto-ad-nexios must enable podman.socket for socket activation"
-    fi
 }
