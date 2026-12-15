@@ -20,7 +20,6 @@ EXTRA_IMAGE_FEATURES:append = " allow-empty-password allow-root-login \
 CORE_IMAGE_EXTRA_INSTALL:append = " ssh-pregen-hostkeys"
 LICENSE_FLAGS_ACCEPTED:append = " \
   ${@oe.utils.vartrue('ARM_FVP_EULA_ACCEPT', 'Arm-FVP-EULA', '', d)}"
-IMAGE_CLASSES += "testimage"
 
 # build-capsule
 BUILD_UEFI_CAPSULE = "1"
