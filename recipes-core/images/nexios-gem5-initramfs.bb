@@ -3,14 +3,6 @@ SUMMARY = "Minimal Nexios initramfs for Apollo gem5 AP workloads"
 LICENSE = "MIT"
 COMPATIBLE_MACHINE = "apollo-qvp"
 
-APOLLO_DM_VERITY = "0"
-IMAGE_CLASSES:remove:auto-ad-nexios = "dm-verity-img"
-INITRAMFS_IMAGE:auto-ad-nexios = ""
-INITRD_ARCHIVE:auto-ad-nexios = ""
-DM_VERITY_IMAGE:auto-ad-nexios = ""
-DM_VERITY_IMAGE_TYPE:auto-ad-nexios = ""
-DISTRO_FEATURES:remove:auto-ad-nexios = "overlayfs"
-
 inherit core-image
 
 PACKAGE_INSTALL = "base-files base-passwd busybox nexios-gem5-init gem5-apollo-guest \
