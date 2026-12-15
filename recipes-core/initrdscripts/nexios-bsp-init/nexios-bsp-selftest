@@ -52,8 +52,8 @@ require_glob rtc /sys/class/rtc/rtc*
 require_glob watchdog /sys/class/watchdog/watchdog*
 require_path hwrng /dev/hwrng
 require_glob virtio_block /sys/block/vd*
-require_path wic_boot /sys/class/block/vda1
-require_path wic_misc /sys/class/block/vda2
+require_match wic_boot '^PARTNAME=ESP$' /sys/class/block/vda1/uevent
+require_match wic_rootfs '^PARTNAME=rootfs$' /sys/class/block/vda2/uevent
 if test ! -e /sys/class/block/vda3; then
     pass wic_partition_count
 else
@@ -72,15 +72,16 @@ fi
 require_match pl011_console ttyAMA /proc/consoles
 require_match arch_timer arch_timer /proc/interrupts
 
-cmdline="$(cat /proc/cmdline)"
-if printf '%s\n' "${cmdline}" |
-    grep -Eq '(^|[[:space:]])rdinit=/init([[:space:]]|$)' &&
-    ! printf '%s\n' "${cmdline}" |
-        grep -Eq '(^|[[:space:]])root='; then
-    pass initramfs_cmdline
-else
-    fail initramfs_cmdline
-fi
+cmdline=" $(cat /proc/cmdline) "
+case "${cmdline}" in
+    *" root=PARTUUID="*)
+        require_match rootfs_cmdline ' init=/init ' /proc/cmdline
+        require_match rootfs_mount ' / ext4 rw,' /proc/mounts
+        ;;
+    *" root="*) fail rootfs_cmdline ;;
+    *" rdinit=/init "*) pass initramfs_cmdline ;;
+    *) fail initramfs_cmdline ;;
+esac
 
 expected_cpus="$(cat /etc/nexios-bsp-cpus)"
 online_cpus="$(grep -c '^processor' /proc/cpuinfo)"

@@ -14,7 +14,6 @@ grep -qw debugfs /proc/filesystems &&
 grep -qw configfs /proc/filesystems &&
     mount -t configfs configfs /sys/kernel/config 2>/dev/null
 
-mdev -s
 depmod -a
 
 failed_shell() {
@@ -86,7 +85,8 @@ printf 'NEXIOS_BSP_NETWORK interface=%s result=PASS\n' "${network_interface}"
 
 mkdir -p /etc/dropbear
 dropbear_key=/etc/dropbear/dropbear_rsa_host_key
-if ! dropbearkey -t rsa -f "${dropbear_key}" >/run/dropbearkey.log 2>&1 ||
+if ! test -s "${dropbear_key}" &&
+    ! dropbearkey -t rsa -f "${dropbear_key}" >/run/dropbearkey.log 2>&1 ||
     ! dropbear -r "${dropbear_key}" -p 22 -B ||
     ! pidof dropbear >/dev/null; then
     printf '%s\n' 'NEXIOS_BSP_SSH daemon=dropbear result=FAIL'
