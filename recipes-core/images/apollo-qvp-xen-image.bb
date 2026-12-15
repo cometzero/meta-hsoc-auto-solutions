@@ -6,12 +6,6 @@ COMPATIBLE_MACHINE = "^apollo-qvp$"
 inherit core-image
 require recipes-core/images/include/nexios-apollo-qboxboot.inc
 
-IMAGE_CLASSES:remove:auto-ad-nexios = "dm-verity-img"
-INITRAMFS_IMAGE:auto-ad-nexios = ""
-INITRD_ARCHIVE:auto-ad-nexios = ""
-DM_VERITY_IMAGE:auto-ad-nexios = ""
-DM_VERITY_IMAGE_TYPE:auto-ad-nexios = ""
-DISTRO_FEATURES:remove:auto-ad-nexios = "overlayfs"
 IMAGE_FEATURES:auto-ad-nexios = ""
 IMAGE_FEATURES:remove:auto-ad-nexios = "baremetal bash-completion-pkgs cloud-service demos post-install-logging ssh-server-openssh"
 EXTRA_IMAGE_FEATURES:auto-ad-nexios = ""
@@ -20,7 +14,6 @@ IMAGE_NAME_SUFFIX = ""
 PACKAGE_INSTALL = "base-files"
 IMAGE_FSTYPES = "wic"
 WKS_FILE:apollo-qvp:auto-ad-nexios = "apollo-qvp-xen.wks.in"
-WKS_FILE_DEPENDS:remove = "auto-ad-nexios-boot-state"
 APOLLO_AUTOSD_BOOT_DEPENDS:apollo-qvp = ""
 APOLLO_VMCU_DEPENDS:apollo-qvp = ""
 
