@@ -1,0 +1,49 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: MIT
+"""Drive the three Arm demos through the QBox host GPU forward."""
+import http.client
+import re
+import sys
+
+
+def matrix(text):
+    if not re.fullmatch(r"-?[0-9]{1,2}(,-?[0-9]{1,2}){7}", text):
+        sys.exit("Expected eight comma-separated integers in [-99,99] per matrix")
+    return list(map(int, text.split(",")))
+
+
+def main(args):
+    if not args:
+        args = ["1,2,3,4,5,6,7,8"] * 2
+    if len(args) != 2:
+        sys.exit("Usage: qvp-opencl [A_2x4 B_4x2]")
+    a, b = map(matrix, args)
+    conn = http.client.HTTPConnection("10.0.2.100", 18080, timeout=120)
+    try:
+        conn.request("GET", "/opencl/" + "/".join(args))
+        response = conn.getresponse()
+        if response.status != 200:
+            sys.exit(f"Host GPU service returned HTTP {response.status}")
+        output = response.read(16384).decode()
+    except (OSError, http.client.HTTPException) as exc:
+        sys.exit(f"Cannot reach QVP host GPU service: {exc}")
+    finally:
+        conn.close()
+
+    print("Backend: QVP host OpenCL GPU")
+    print(output, end="")
+    if not re.search(r"^Device Type\s*: GPU$", output, re.M) or "Kernel result: 1234" not in output.splitlines():
+        sys.exit("OpenCL GPU hello failed")
+    values = re.search(r"^Array: (.*)$", output, re.M)
+    if not values or values[1].split() != list(map(str, range(256))):
+        sys.exit("OpenCL array mismatch")
+    expected = [sum(x * y for x, y in zip(a[i:i+4], b[j::2]))
+                for i in (0, 4) for j in (0, 1)]
+    result = output.partition("Result matrix C (2x2):")[2].split()
+    if result != [f"{x}.0" for x in expected]:
+        sys.exit(f"OpenCL matrix mismatch, expected {expected}")
+    print(f"PASS host GPU hello=1234 array=256 matrix={expected}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
