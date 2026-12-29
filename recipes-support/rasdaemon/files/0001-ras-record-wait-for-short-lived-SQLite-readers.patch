@@ -1,0 +1,22 @@
+Subject: [PATCH] ras-record: wait for short-lived SQLite readers
+
+A concurrent read of ras-mc_event.db can prevent sqlite3_step() from
+committing a hardware error. The statement is then reset and the event
+is lost. Install a bounded busy handler on the writer before preparing
+any statements. Leave persistent lock failures visible to the caller.
+
+Upstream-Status: Pending
+
+--- a/ras-record.c
++++ b/ras-record.c
+@@ -1530,2 +1530,10 @@
+ 	}
++
++	rc = sqlite3_busy_timeout(db, 5000);
++	if (rc != SQLITE_OK) {
++		log(TERM, LOG_ERR, "cpu %u: Failed to set SQLite busy timeout: %d\n",
++		    cpu, rc);
++		sqlite3_close(db);
++		goto error;
++	}
+ 	priv->db = db;
