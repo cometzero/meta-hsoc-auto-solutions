@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: MIT
 
 require recipes-core/images/aas-image.bb
+require recipes-core/images/include/nexios-apollo-ufs.inc
 require recipes-core/images/include/nexios-apollo-qboxboot.inc
 
 SUMMARY = "Auto AD Nexios image"
