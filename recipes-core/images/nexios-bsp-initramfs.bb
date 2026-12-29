@@ -6,6 +6,7 @@ LICENSE = "MIT"
 
 inherit core-image
 
+require recipes-core/images/include/nexios-apollo-ufs.inc
 require recipes-core/images/include/nexios-apollo-qboxboot.inc
 
 PACKAGE_INSTALL = " \

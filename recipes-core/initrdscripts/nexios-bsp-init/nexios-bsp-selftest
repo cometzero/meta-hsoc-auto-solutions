@@ -51,10 +51,22 @@ require_path dsu_cache /sys/devices/system/cpu/cpu0/cache/index3/size
 require_glob rtc /sys/class/rtc/rtc*
 require_glob watchdog /sys/class/watchdog/watchdog*
 require_path hwrng /dev/hwrng
-require_glob virtio_block /sys/block/vd*
-require_match wic_boot '^PARTNAME=ESP$' /sys/class/block/vda1/uevent
-require_match wic_rootfs '^PARTNAME=rootfs$' /sys/class/block/vda2/uevent
-if test ! -e /sys/class/block/vda3; then
+if test "$(cat /etc/nexios-bsp-machine)" = apollo-qvp; then
+    # SCSI disk names depend on probe order. Identify the UFS user LU by
+    # its controller and LUN, not by its position among the boot LUs.
+    for disk in /sys/bus/platform/devices/30020000.ufs/host*/target*/*:0:0:0/block/sd*; do
+        test -d "${disk}" && break
+    done
+    require_path ufs_block "${disk}"
+    require_match ufs_sector_size '^4096$' "${disk}/queue/logical_block_size"
+    disk="${disk##*/}"
+else
+    require_glob virtio_block /sys/block/vd*
+    disk=vda
+fi
+require_match wic_boot '^PARTNAME=ESP$' "/sys/class/block/${disk}1/uevent"
+require_match wic_rootfs '^PARTNAME=rootfs$' "/sys/class/block/${disk}2/uevent"
+if test -e "/sys/class/block/${disk}2" && test ! -e "/sys/class/block/${disk}3"; then
     pass wic_partition_count
 else
     fail wic_partition_count
