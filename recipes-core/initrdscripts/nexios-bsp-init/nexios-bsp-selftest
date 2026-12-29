@@ -54,7 +54,7 @@ require_path hwrng /dev/hwrng
 if test "$(cat /etc/nexios-bsp-machine)" = apollo-qvp; then
     # SCSI disk names depend on probe order. Identify the UFS user LU by
     # its controller and LUN, not by its position among the boot LUs.
-    for disk in /sys/bus/platform/devices/30020000.ufs/host*/target*/*:0:0:0/block/sd*; do
+    for disk in /sys/bus/platform/devices/30070000.ufs/host*/target*/*:0:0:0/block/sd*; do
         test -d "${disk}" && break
     done
     require_path ufs_block "${disk}"
