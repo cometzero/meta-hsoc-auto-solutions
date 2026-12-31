@@ -18,7 +18,7 @@ QBOX_IMAGES[rootfs_wic] = "${@d.getVar('IMAGE_LINK_NAME') + '.wic' if 'wic' in (
 QBOX_IMAGES[ufs_boot0] = "${@d.getVar('IMAGE_LINK_NAME') + '.ufs-boot0.img' if d.getVar('APOLLO_QVP_UFS') == '1' else ''}"
 QBOX_IMAGES[ufs_boot1] = "${@d.getVar('IMAGE_LINK_NAME') + '.ufs-boot1.img' if d.getVar('APOLLO_QVP_UFS') == '1' else ''}"
 QBOX_IMAGES[ufs_rpmb] = "${@d.getVar('IMAGE_LINK_NAME') + '.ufs-rpmb.img' if d.getVar('APOLLO_QVP_UFS') == '1' else ''}"
-QBOX_IMAGES[efi_capsule_disk] = "${@d.getVar('IMAGE_LINK_NAME') + '.ufs-capsule.img' if d.getVar('APOLLO_QVP_UFS') == '1' and d.getVar('APOLLO_UFS_CAPSULES') else ''}"
+QBOX_IMAGES[efi_capsule_disk] = "${@d.getVar('IMAGE_LINK_NAME') + '.ufs-capsule.img' if d.getVar('APOLLO_QVP_UFS') == '1' and d.getVar('UFS_CAPSULE_ENABLED') == '1' else ''}"
 QBOX_IMAGES[ap_flash] = "ap-flash-image.img"
 QBOX_IMAGES[rse_flash] = "rse-flash-image.img"
 QBOX_IMAGES[provisioning_bundle] = "${QBOX_RSE_PROVISIONING_BUNDLE}"
